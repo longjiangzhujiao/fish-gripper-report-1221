@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>工作汇报 2026-12-21 · 抓鱼夹爪 V14 和 V17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: an engineering dossier. One reading column, drawings on white "paper" plates, dimensions set in mono, drafting blue as the only accent. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#17212c; --muted:#586676; --line:#d4dae1;
+  --accent:#1257a8; --accent-soft:#e4edf8; --warn:#8a5200; --warn-bg:#fff3d9; --ok:#1c6a45; --bad:#a5332c;
+  --paper:#ffffff; --paper-line:#c9d0d8;
+  --display:"IBM Plex Sans Condensed","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --body:"IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141a; --surface:#171f29; --ink:#e5eaf0; --muted:#98a5b3; --line:#2a3542;
+    --accent:#72aaec; --accent-soft:#1a2b40; --warn:#e3b45e; --warn-bg:#2d2512; --ok:#63c596; --bad:#ef8b81;
+    --paper:#ffffff; --paper-line:#3a4756; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#171f29; --ink:#e5eaf0; --muted:#98a5b3; --line:#2a3542;
+  --accent:#72aaec; --accent-soft:#1a2b40; --warn:#e3b45e; --warn-bg:#2d2512; --ok:#63c596; --bad:#ef8b81;
+  --paper:#ffffff; --paper-line:#3a4756; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none !important}
+a{color:var(--accent)}
+img{max-width:100%;height:auto;display:block}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.brand small{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.nav{display:flex;gap:2px;flex-wrap:wrap;flex:1;min-width:0}
+.nav button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:5px 9px;border-radius:5px;cursor:pointer}
+.nav button:hover{color:var(--ink);background:var(--accent-soft)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;font-weight:500;background:none;border:0;color:var(--muted);padding:5px 11px;cursor:pointer}
+[data-lang="zh"] .lang .bzh,[data-lang="en"] .lang .ben{background:var(--accent);color:#fff}
+button:focus-visible,a:focus-visible,.zoom:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:56px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.12;margin:44px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2 .no{font-family:var(--mono);font-weight:400;font-size:14px;color:var(--accent);display:block;margin-bottom:4px;letter-spacing:.04em}
+h3{font-family:var(--display);font-weight:600;font-size:20px;margin:36px 0 8px;text-wrap:balance}
+h4{font-size:16px;font-weight:600;margin:20px 0 4px}
+p,li{max-width:74ch}
+p{margin:10px 0}
+.lede{font-size:18px;color:var(--ink);max-width:70ch}
+.muted{color:var(--muted)}
+.mono,.dim{font-family:var(--mono);font-size:.92em}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:10px 14px;margin:16px 0;border-radius:0 6px 6px 0;max-width:78ch}
+.note p{margin:4px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--surface);padding:12px 14px}
+.facts b{display:block;font-family:var(--mono);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+figure{margin:18px 0}
+.plate{background:var(--paper);border:1px solid var(--paper-line);border-radius:6px;overflow:hidden}
+.plate img{width:100%}
+.plate.pad img{padding:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:7px;max-width:80ch}
+figcaption b{color:var(--ink);font-weight:600}
+.zoom{cursor:zoom-in}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.grid2>*,.grid3>*{min-width:0}
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.view h3{margin-top:0}
+@media (max-width:820px){.view{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap;background:var(--bg)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.wait{color:var(--warn)} .pill.buy{color:var(--accent)} .pill.print{color:var(--muted)}
+.part{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.part h3{margin:0 0 4px}
+.part .meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:8px}
+@media (max-width:760px){.part{grid-template-columns:1fr}}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0;font-size:15px}
+dl.kv dt{color:var(--muted)} dl.kv dd{margin:0}
+ol.steps{padding-left:22px} ol.steps li{margin:6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.gh{font-size:13px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+.hero{margin:22px 0 6px}
+.hero figcaption{font-size:14px}
+.hero figure>.plate+.plate{margin-top:8px}
+.tocl{margin:34px 0 0;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.tocl .toch{font-size:22px;margin:0 0 10px}
+.tocl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2px 24px}
+.tocl li{max-width:none;margin:0}
+.tocl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.2em 1fr;column-gap:8px;width:100%;padding:8px 8px;border-radius:6px}
+.tocl button:hover{background:var(--accent-soft)}
+.tocl button:focus-visible{outline:2px solid var(--accent)}
+.tocl .no{grid-row:span 2;font-family:var(--mono);color:var(--accent);font-size:14px;padding-top:2px}
+.tocl b{font-weight:600}
+.tocl b+span,.tocl b+span+span{font-size:13.5px;color:var(--muted)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;font:500 13px var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--accent);border-radius:99px;padding:6px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+button.jump{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+footer{max-width:1180px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,16,.92);display:none;overflow:auto;cursor:zoom-out;padding:16px}
+#lb.on{display:block}
+#lb img{margin:0 auto;background:#fff;max-width:none}
+#lb.fit img{max-width:100%}
+#lb .x{position:fixed;top:10px;right:14px;font:500 14px var(--body);color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.chip{display:inline-block;width:.78em;height:.78em;border-radius:50%;border:1px solid rgba(0,0,0,.28);margin-right:.45em}
+.howsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:20px 0 6px}
+.howsteps figure,.grid3 figure,.grid2 figure{margin:0}
+.res{font-weight:600}.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.stepno{font-family:var(--mono);color:var(--accent);margin-right:.4em}
+.view.big{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+@media (max-width:820px){.view.big{grid-template-columns:1fr}}
+.pair figure{margin:0}
+
+.who{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.who.b{background:#2f7d5b}
+td ul{margin:0;padding-left:18px} td li{margin:2px 0}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin:18px 0}
+.cols2 figure{margin:0}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="brand"><span class="zh">抓鱼夹爪 · 工作汇报</span><span class="en">Fish gripper · progress report</span><small>2026-12-21</small></div>
+  <div style="flex:1"></div>
+  <div class="lang" role="group" aria-label="Language"><button class="bzh" data-setlang="zh">中文</button><button class="ben" data-setlang="en">English</button></div>
+</div></div>
+<main>
+<h1><span class="zh">工作汇报：两种夹爪，各有长短</span><span class="en">Progress report: two grippers, each good at a different thing</span></h1>
+<p class="muted"><span class="zh">2026-12-21 · 夹爪 V14 和 V17 · 全部是 MuJoCo 仿真，还没有做出实物；方案还在探索，没有定稿</span><span class="en">2026-12-21 · grippers V14 and V17 · MuJoCo simulation only, nothing has been built; the design is still being explored and nothing is final</span></p>
+<div class="note" style="border-left-color:var(--accent);background:var(--accent-soft)">
+<p class="zh"><b>一句话：</b>还没有一种夹爪在三种姿态上都占优。V14（托轨加弹簧针）夹鱼头、鱼尾稳，但平躺在冰上的鱼难夹；V17（吸盘加托篮）夹平躺的鱼稳，但夹鱼头、鱼尾只靠一对细横杆，鱼一大就夹不住。两种夹爪对 FR5 来说都偏重，留给鱼的重量很少。</p>
+<p class="en"><b>In one sentence:</b> neither gripper is better in all three poses. V14 (rails and spring pins) holds a fish by the head or the tail well, but a fish lying flat on the ice is hard for it; V17 (suction cups and a cradle) picks a lying fish reliably, but holds the head or the tail with only a pair of thin bars and loses large fish. Both are heavy for the FR5, which leaves little payload for the fish.</p>
+</div>
+<div class="facts">
+  <div><b>3.5–3.9 kg</b><span class="zh">V14 夹爪重量</span><span class="en">mass of V14</span></div>
+  <div><b>3.1 kg</b><span class="zh">V17 夹爪重量</span><span class="en">mass of V17</span></div>
+  <div><b>5 / 7 kg</b><span class="zh">FR5 额定 / 最大负载（夹爪加鱼）</span><span class="en">FR5 payload, rated / maximum (gripper plus fish)</span></div>
+  <div><b>4.5–9.1 kg</b><span class="zh">目标蓝鲶鱼，10–20 磅</span><span class="en">target blue catfish, 10–20 lb</span></div>
+</div>
+<nav class="tocl" id="toc"><h2 class="toch"><span class="zh">目录</span><span class="en">Contents</span></h2><ol>
+<li><button type="button" data-go="s5"><span class="no">01</span><b><span class="zh">夹起来以后：切鱼头、片鱼</span><span class="en">After the pick: heading and slicing</span></b><span class="zh">传送带后面的两个工位</span><span class="en">the two stations after the conveyor</span></button></li>
+<li><button type="button" data-go="s3"><span class="no">02</span><b><span class="zh">夹平躺的鱼</span><span class="en">A fish lying flat</span></b><span class="zh">V17 的强项：吸盘加托篮</span><span class="en">where V17 is stronger: suction cups and a cradle</span></button></li>
+<li><button type="button" data-go="s2"><span class="no">03</span><b><span class="zh">夹鱼头、鱼尾</span><span class="en">By the head or the tail</span></b><span class="zh">V14 的强项：托轨加弹簧针</span><span class="en">where V14 is stronger: rails and spring pins</span></button></li>
+<li><button type="button" data-go="s1"><span class="no">04</span><b><span class="zh">两种夹爪对照</span><span class="en">The two grippers side by side</span></b><span class="zh">怎么夹、驱动、开口、重量</span><span class="en">hold, drive, opening, mass</span></button></li>
+<li><button type="button" data-go="s4"><span class="no">05</span><b><span class="zh">重量和机械臂</span><span class="en">Weight and the robot</span></b><span class="zh">FR5 额定 5 kg、最大 7 kg，鱼本身就很重</span><span class="en">the FR5 carries 5 kg (7 kg at most) and the fish is heavy</span></button></li>
+<li><button type="button" data-go="s6"><span class="no">06</span><b><span class="zh">实验室现有的两个夹爪</span><span class="en">The two grippers the lab already has</span></b><span class="zh">大寰 AG-105-145 和 PGC-140-50 能不能直接用</span><span class="en">can the DH AG-105-145 and PGC-140-50 be used as they are</span></button></li>
+<li><button type="button" data-go="s7"><span class="no">07</span><b><span class="zh">现在的判断和下一步</span><span class="en">Where this stands and what is next</span></b><span class="zh">还在探索，没有定稿</span><span class="en">still exploring, nothing is final</span></button></li>
+</ol></nav>
+<section id="s5">
+<h2><span class="no">01</span><span class="zh">夹起来以后：切鱼头、片鱼</span><span class="en">After the pick: heading and slicing</span></h2>
+<p class="zh">整条线是这样的：夹爪把鱼从冰桶里拿出来放到传送带上，后面是切鱼头和片鱼两个工位（概念设计加仿真，用的是蓝鲶鱼模型）。片鱼机片的是鱼身最上面四分之一厚的一片。</p>
+<p class="en">The whole line: the gripper takes the fish out of the ice bucket and lays it on the conveyor; after that come two stations, heading and slicing (concept design and simulation, with blue catfish models). The slicer takes one slice off the top quarter of the body thickness.</p>
+<div class="grid3">
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/cut_head.webp" alt="Heading: the 60 cm blue catfish"></div><figcaption><span class="zh">切鱼头：60 cm 的蓝鲶鱼</span><span class="en">Heading: the 60 cm blue catfish</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/slice_near.webp" alt="Slicing: close view"></div><figcaption><span class="zh">片鱼：近看</span><span class="en">Slicing: close view</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/slice_film.webp" alt="Slicing: the whole machine"></div><figcaption><span class="zh">片鱼：整台机器</span><span class="en">Slicing: the whole machine</span></figcaption></figure>
+</div>
+<p class="zh">用 55、60、65、71 cm 四个大小跑了 16 次：16 次都切断，15 次片被带走，片的重量约占整条鱼的 7.7 %。这部分和前面的夹爪还没有连成一条线：放鱼的位置精度、鱼头朝哪边，两边的要求还没有对齐。</p>
+<p class="en">Sixteen runs with the four sizes 55, 60, 65 and 71 cm: the cut went through in all 16, the slice was carried away in 15, and the slice was about 7.7 % of the fish by mass. This part is not yet joined to the gripper: the two sides have not yet agreed on how accurately the fish is laid down and which way the head points.</p>
+</section>
+<section id="intro">
+<h3><span class="zh">两种夹爪</span><span class="en">The two grippers</span></h3>
+<p class="zh">两种夹爪都装在 FAIRINO FR5 的法兰上，目标都是把埋在冰桶里的整条鱼拿出来放到传送带上。鱼在桶里有三种姿态：头朝上、尾朝上、平躺。</p>
+<p class="en">Both grippers mount on the flange of a FAIRINO FR5 and have the same job: take a whole fish out of a bucket of ice and lay it on the conveyor. In the bucket a fish is found in one of three poses: head up, tail up, or lying flat.</p>
+<div class="grid2">
+<figure><div class="plate"><img class="zoom" loading="lazy" src="img/v14_open.jpg" alt="V14 Two parallel fingers. Each has a rail at the bottom and a block of spring pins above it."></div><figcaption><span class="zh"><span class="who">V14</span>两根平行的手指。每根手指底部有一条托轨，上面是一块弹簧针。</span><span class="en"><span class="who">V14</span>Two parallel fingers. Each has a rail at the bottom and a block of spring pins above it.</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="img/v17_open.jpg" alt="V17 Two suction cups under a plate; six curved tines on each side. The pair at the front with the black bars is the end tong."></div><figcaption><span class="zh"><span class="who b">V17</span>底板下面两个吸盘；两侧各 6 根弯爪。图里最靠前、带黑色横杆的那一对是端部夹钳。</span><span class="en"><span class="who b">V17</span>Two suction cups under a plate; six curved tines on each side. The pair at the front with the black bars is the end tong.</span></figcaption></figure>
+</div>
+</section>
+<section id="s3">
+<h2><span class="no">02</span><span class="zh">夹平躺的鱼</span><span class="en">A fish lying flat</span></h2>
+<p class="zh"><span class="who">V14</span>没有吸盘。手指要从鱼的两边插进冰里，把托轨推到鱼身下面才能托起来；冰一多，手指就下不到位。</p>
+<p class="en"><span class="who">V14</span>It has no suction cups. The fingers have to push into the ice on both sides of the fish until the rails are under it; with more ice they do not get deep enough.</p>
+<p class="zh"><span class="who b">V17</span>吸盘先把鱼吸离冰面，弯爪在空中合拢，从下面兜住；吸盘没吸住时，弯爪直接从冰里兜。鱼是平着贴在夹爪下面被带走的。</p>
+<p class="en"><span class="who b">V17</span>The cups lift the fish clear of the ice and the tines close under it in the air; if no cup seals, the tines scoop straight through the ice. The fish is carried level, close under the gripper.</p>
+<figure class="hero"><div class="plate"><img class="zoom" loading="lazy" src="media/v17_side_big.webp" alt="V17 picks a 76 cm blue catfish lying flat with both suction cups and lays it on the conveyor"></div><figcaption><span class="zh"><span class="who b">V17</span>平躺：76 cm、5.7 kg（12.6 磅）的蓝鲶鱼。两个吸盘吸住，把鱼提离冰面，弯爪在下面合拢兜住，再放到传送带上。</span><span class="en"><span class="who b">V17</span>Lying flat: a 76 cm, 5.7 kg (12.6 lb) blue catfish. Both suction cups seal and lift the fish clear of the ice, the tines close under it, and it is laid on the conveyor.</span></figcaption></figure>
+<div class="cols2">
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/v17_side_close.webp" alt="V17 The same run, close up: the cups sit on the flank and lift the fish"></div><figcaption><span class="zh"><span class="who b">V17</span>同一次，近看：吸盘贴在鱼身上把鱼提起来</span><span class="en"><span class="who b">V17</span>The same run, close up: the cups sit on the flank and lift the fish</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/v14_side.webp" alt="V14 Lying flat: the 59 cm catfish on a thin layer of loose ice (the easiest case)"></div><figcaption><span class="zh"><span class="who">V14</span>平躺：59 cm 的鲶鱼浮在一薄层松冰上（最容易的情况）</span><span class="en"><span class="who">V14</span>Lying flat: the 59 cm catfish on a thin layer of loose ice (the easiest case)</span></figcaption></figure>
+</div>
+<p class="zh">吸盘不是每次都能吸住：鱼身是弧面，吸盘的唇口要贴住一整圈才算。76 cm 的鱼、49 种位置误差里，两个都吸住 13 次，吸住一个 22 次，都没吸住 14 次（这时弯爪直接从冰里兜）；49 次里一共夹住 45 次。上面的动画是两个都吸住的一次。鱼越小越难吸住：55 cm 以下的鱼身太弯，直径 80 mm 的吸盘贴不住。</p>
+<p class="en">The cups do not seal every time: the flank is curved and the whole lip has to touch. For the 76 cm fish with 49 position errors both cups sealed 13 times, one sealed 22 times, and none 14 times (the tines then scoop straight through the ice); the fish was held in 45 of the 49. The animation above is one of the runs in which both sealed. Smaller fish are harder: under 55 cm the flank is too curved for an 80 mm cup.</p>
+<div class="tbl"><table><thead><tr><th><span class="zh"></span><span class="en"></span></th><th><span class="zh">V14</span><span class="en">V14</span></th><th><span class="zh">V17</span><span class="en">V17</span></th></tr></thead><tbody><tr><td><span class="zh">结果</span><span class="en">Results</span></td><td><span class="zh"><ul><li>鱼在 20 mm 松冰上：夹住，滑了 10 mm</li><li>40 mm 松冰：手指差 22 mm 没到位，夹住但滑了 34 mm</li><li>半埋在碎冰里：差 86 mm，没夹住</li></ul></span><span class="en"><ul><li>fish on 20 mm of loose ice: held, slipped 10 mm</li><li>40 mm of loose ice: fingers 22 mm short, held but slipped 34 mm</li><li>half buried in small cubes: 86 mm short, dropped</li></ul></span></td><td><span class="zh"><ul><li>55、60、65、71 cm 各 49 种位置误差：47、48、49、45，共 189/196</li><li>76 cm（12.6 磅）：45/49</li><li>30–35 cm 的小鱼和冰块一样高，藏在冰块中间，夹不稳</li></ul></span><span class="en"><ul><li>55, 60, 65, 71 cm with 49 position errors each: 47, 48, 49, 45, together 189/196</li><li>76 cm (12.6 lb): 45/49</li><li>fish of 30–35 cm are as tall as the ice cubes and hide among them; not reliable</li></ul></span></td></tr><tr><td><span class="zh">限制</span><span class="en">Limits</span></td><td><span class="zh">只在一条鱼上试过。鱼身比开口（170 mm）还厚就放不进去。</span><span class="en">Tried on one fish only. A fish thicker than the 170 mm opening does not fit.</span></td><td><span class="zh">吸盘在湿鱼皮上的吸力是按厂家数据打五折估的，没有实测。去掉吸盘、只靠弯爪兜的小试验：55–60 cm 的鱼 10 次只成 3 次（带吸盘 7 次）。</span><span class="en">The cup force on wet fish skin is taken as half the maker's figure, not measured. A small trial without the cups, tines only: 3 of 10 for 55–60 cm fish (7 of 10 with the cups).</span></td></tr></tbody></table></div>
+</section>
+<section id="s2">
+<h2><span class="no">03</span><span class="zh">夹鱼头、鱼尾</span><span class="en">By the head or the tail</span></h2>
+<p class="zh"><span class="who">V14</span>手指从鱼的两侧下去，托轨伸到鱼头后面较宽的“肩膀”下面；合拢后鱼挂在托轨上，弹簧针从两边贴住，不让它歪。两根手指之间上面是空的，鱼头可以一直往上穿。</p>
+<p class="en"><span class="who">V14</span>The fingers go down on both sides of the fish and the rails reach under the wide “shoulders” behind the head. After closing, the fish hangs on the rails and the spring pins keep it from tipping. The space between the fingers is open at the top, so the head can pass up as far as it needs.</p>
+<p class="zh"><span class="who b">V17</span>只用端部的夹钳：两根横杆在鱼头后面（或尾柄上）合拢。鱼头要从两根转轴之间穿上去，那里只有 116 mm 宽。</p>
+<p class="en"><span class="who b">V17</span>Only the end tong is used: its two bars close behind the head (or on the tail stem). The head has to pass up between the two shafts, which are 116 mm apart.</p>
+<div class="cols2">
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/v14_head.webp" alt="V14 Head up: the 59 cm, 3.7 kg catfish, picked and laid on the conveyor (run of 12-11)"></div><figcaption><span class="zh"><span class="who">V14</span>头朝上：59 cm、3.7 kg 的鲶鱼，夹起后放到传送带上（12-11 的仿真）</span><span class="en"><span class="who">V14</span>Head up: the 59 cm, 3.7 kg catfish, picked and laid on the conveyor (run of 12-11)</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/v17_head.webp" alt="V17 Head up: a 60 cm, 2.5 kg (5.4 lb) blue catfish (run of 12-21)"></div><figcaption><span class="zh"><span class="who b">V17</span>头朝上：60 cm、2.5 kg（5.4 磅）的蓝鲶鱼（12-21 的仿真）</span><span class="en"><span class="who b">V17</span>Head up: a 60 cm, 2.5 kg (5.4 lb) blue catfish (run of 12-21)</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/v14_tail.webp" alt="V14 Tail up: the same catfish"></div><figcaption><span class="zh"><span class="who">V14</span>尾朝上：同一条鲶鱼</span><span class="en"><span class="who">V14</span>Tail up: the same catfish</span></figcaption></figure>
+<figure><div class="plate"><img class="zoom" loading="lazy" src="media/v17_tail.webp" alt="V17 Tail up: the 60 cm blue catfish"></div><figcaption><span class="zh"><span class="who b">V17</span>尾朝上：60 cm 的蓝鲶鱼</span><span class="en"><span class="who b">V17</span>Tail up: the 60 cm blue catfish</span></figcaption></figure>
+</div>
+<div class="tbl"><table><thead><tr><th><span class="zh"></span><span class="en"></span></th><th><span class="zh">V14</span><span class="en">V14</span></th><th><span class="zh">V17</span><span class="en">V17</span></th></tr></thead><tbody><tr><td><span class="zh">夹住的</span><span class="en">Held</span></td><td><span class="zh">59 cm、3.7 kg 的鲶鱼：头朝上、尾朝上都夹住并放到传送带上。手指多合拢 20 mm 以后，另外 4 种鱼的 7 个大小头朝上也夹住（最容易的场景，各 3 次）。</span><span class="en">The 59 cm, 3.7 kg catfish: head up and tail up, both held and laid on the conveyor. With the fingers closing 20 mm further, 7 sizes of 4 other species were also held head up (the easiest scene, 3 runs each).</span></td><td><span class="zh">蓝鲶鱼 40–76 cm（1.3–12.6 磅）：头朝上、尾朝上都夹住。55 cm 和 71 cm 各加 49 种位置误差：头朝上浅埋 49/49、49/49，尾朝上 49/49、49/49，头朝上深埋 49/49、46/49。</span><span class="en">Blue catfish 40–76 cm (1.3–12.6 lb): head up and tail up both held. With 49 position errors each at 55 cm and 71 cm: head up, shallow 49/49 and 49/49; tail up 49/49 and 49/49; head up, deep 49/49 and 46/49.</span></td></tr><tr><td><span class="zh">夹不住的</span><span class="en">Not held</span></td><td><span class="zh">图纸上的 V14 手指合到底时，两条托轨之间还有 70 mm，44–57 mm 宽的细鱼碰不到。另外三个更难的头朝上场景里夹住 2 个。</span><span class="en">As drawn, V14's rails stay 70 mm apart when closed, so slim fish 44–57 mm wide are not touched. Of three harder head-up scenes it held 2.</span></td><td><span class="zh">81 cm、7.2 kg（15.8 磅）：头朝上和尾朝上（硬尾）各试 3 次都没夹住。鱼头宽 134 mm，穿不过 116 mm，横杆到不了“肩膀”下面，只能夹在鱼最宽的地方，一提就滑。</span><span class="en">81 cm, 7.2 kg (15.8 lb): head up and tail up (stiff tail), three tries each, all lost. The head is 134 mm wide and cannot pass the 116 mm gap, so the bars never get below the shoulders; they pinch the widest part and the fish slides out when lifted.</span></td></tr><tr><td><span class="zh">同一种夹法用在大鱼上</span><span class="en">The same hold on a large fish</span></td><td><span class="zh">V14 之后的两版（V15、V16）用的是同样的托轨加弹簧针，手指能合得更拢、夹紧力更大（V16 的开口还加到 200 mm）：81 cm 的蓝鲶鱼头朝上一次夹住。</span><span class="en">The two versions after V14 (V15, V16) use the same rails and spring pins, close further and clamp harder (V16 also opens to 200 mm): the 81 cm blue catfish, head up, was held on the first try.</span></td><td><span class="zh">—</span><span class="en">—</span></td></tr></tbody></table></div>
+<div class="note">
+<p class="zh"><b>怎么读这一节：</b>76 cm 以内两种夹爪在仿真里都夹得住；差别在大鱼和余量。V17 的结果还假设了横杆上的防滑垫和鱼皮的摩擦系数是 0.5，这个数没有在真鱼上量过；V14 用的是更保守的 0.15。V14 和 V17 用的鱼、冰的布置不一样，不是严格的对照实验。</p>
+<p class="en"><b>How to read this section:</b> up to 76 cm both grippers hold in simulation; the difference is in large fish and in margin. The V17 results also assume a friction coefficient of 0.5 between the grip pads on the bars and the fish skin, which has not been measured on a real fish; V14 was run with the more cautious 0.15. V14 and V17 were run with different fish and ice layouts, so this is not a controlled comparison.</p>
+</div>
+</section>
+<section id="s1">
+<h2><span class="no">04</span><span class="zh">两种夹爪对照</span><span class="en">The two grippers side by side</span></h2>
+<div class="tbl"><table><thead><tr><th><span class="zh"></span><span class="en"></span></th><th><span class="zh">V14</span><span class="en">V14</span></th><th><span class="zh">V17</span><span class="en">V17</span></th></tr></thead><tbody><tr><td><span class="zh">怎么夹</span><span class="en">How it holds</span></td><td><span class="zh">托轨伸到鱼身下面把鱼托住，每指 40 根弹簧针从两边贴住鱼身。三种姿态都是这一种夹法。</span><span class="en">The rails go under the fish and carry it; 40 spring pins per finger press on its sides. The same hold in all three poses.</span></td><td><span class="zh">平躺的鱼：吸盘先吸起来，两侧弯爪合拢成托篮兜住。头朝上、尾朝上：只用端部夹钳的两根横杆夹。</span><span class="en">A lying fish: the cups lift it, then the tines close into a cradle under it. Head up or tail up: only the two bars of the end tong.</span></td></tr><tr><td><span class="zh">驱动</span><span class="en">Drive</span></td><td><span class="zh">SMC MHL2-20D2Z 气动平行夹爪（行程 100 mm），旁边另加一条直线导轨扛手指的力矩</span><span class="en">SMC MHL2-20D2Z pneumatic parallel gripper (100 mm stroke) with a separate linear guide that takes the moment of the long fingers</span></td><td><span class="zh">两个气缸（缸径 32 mm），每侧弯爪一个</span><span class="en">two air cylinders (32 mm bore), one for each row of tines</span></td></tr><tr><td><span class="zh">开口</span><span class="en">Opening</span></td><td><span class="zh">托轨间距 70–170 mm</span><span class="en">rails 70 to 170 mm apart</span></td><td><span class="zh">弯爪张开约 490 mm；端部夹钳处两根转轴之间 116 mm</span><span class="en">tines open to about 490 mm; 116 mm between the two shafts at the end tong</span></td></tr><tr><td><span class="zh">吸盘</span><span class="en">Suction cups</span></td><td><span class="zh">没有</span><span class="en">none</span></td><td><span class="zh">两个，直径 80 mm（Piab B75-2，食品级硅胶）</span><span class="en">two, 80 mm (Piab B75-2, food-grade silicone)</span></td></tr><tr><td><span class="zh">重量</span><span class="en">Mass</span></td><td><span class="zh">3.5–3.9 kg</span><span class="en">3.5–3.9 kg</span></td><td><span class="zh">3.1 kg；减重后的图纸约 2.5 kg，还没有验证</span><span class="en">3.1 kg; a lightened drawing comes to about 2.5 kg, not yet checked</span></td></tr><tr><td><span class="zh">设计时针对的鱼</span><span class="en">Designed around</span></td><td><span class="zh">一条 59 cm、3.7 kg 的鲶鱼</span><span class="en">one catfish, 59 cm, 3.7 kg</span></td><td><span class="zh">蓝鲶鱼 55–71 cm（4–10 磅）</span><span class="en">blue catfish 55–71 cm (4–10 lb)</span></td></tr></tbody></table></div>
+</section>
+<section id="s4">
+<h2><span class="no">05</span><span class="zh">重量和机械臂</span><span class="en">Weight and the robot</span></h2>
+<p class="zh">FR5 的负载是额定 5 kg、最大 7 kg，这个数要同时装下夹爪和鱼。下面按重量粗算，没有检查关节力矩；最大 7 kg 的使用条件（速度、臂展）也没有核实。</p>
+<p class="en">The FR5 carries 5 kg rated and 7 kg at most, and that has to cover the gripper and the fish together. The table below is simple arithmetic on mass; joint torques were not checked, and the conditions under which 7 kg is allowed (speed, reach) were not verified.</p>
+<div class="tbl"><table><thead><tr><th><span class="zh">夹爪</span><span class="en">Gripper</span></th><th><span class="zh">夹爪重量</span><span class="en">Gripper mass</span></th><th><span class="zh">FR5 额定 5 kg 时最重的鱼</span><span class="en">Heaviest fish on the FR5 at 5 kg</span></th><th><span class="zh">FR5 最大 7 kg 时</span><span class="en">at 7 kg</span></th><th><span class="zh">FR10（10 kg）</span><span class="en">FR10 (10 kg)</span></th></tr></thead><tbody><tr><td>V14</td><td>3.5–3.9 kg</td><td><span class="zh">1.1–1.5 kg（约 50 cm，2.4–3.3 磅）</span><span class="en">1.1–1.5 kg (about 50 cm, 2.4–3.3 lb)</span></td><td><span class="zh">3.1–3.5 kg（约 65 cm，6.8–7.7 磅）</span><span class="en">3.1–3.5 kg (about 65 cm, 6.8–7.7 lb)</span></td><td><span class="zh">6.1–6.5 kg（13–14 磅）</span><span class="en">6.1–6.5 kg (13–14 lb)</span></td></tr><tr><td>V17</td><td>3.1 kg</td><td><span class="zh">1.9 kg（约 55 cm，4.2 磅）</span><span class="en">1.9 kg (about 55 cm, 4.2 lb)</span></td><td><span class="zh">3.9 kg（约 68 cm，8.6 磅）</span><span class="en">3.9 kg (about 68 cm, 8.6 lb)</span></td><td><span class="zh">6.9 kg（15 磅）</span><span class="en">6.9 kg (15 lb)</span></td></tr><tr><td><span class="zh">V17 减重图纸（未验证）</span><span class="en">V17, lightened drawing (not checked)</span></td><td><span class="zh">约 2.5 kg</span><span class="en">about 2.5 kg</span></td><td><span class="zh">2.5 kg（约 60 cm，5.5 磅）</span><span class="en">2.5 kg (about 60 cm, 5.5 lb)</span></td><td><span class="zh">4.5 kg（71 cm，10 磅）</span><span class="en">4.5 kg (71 cm, 10 lb)</span></td><td><span class="zh">7.5 kg（16.5 磅）</span><span class="en">7.5 kg (16.5 lb)</span></td></tr></tbody></table></div>
+<p class="zh">蓝鲶鱼有多重（按 USGS 实测的 345 条鱼的体长体重关系）：</p>
+<p class="en">How heavy a blue catfish is (from the length and weight of 345 fish measured by USGS):</p>
+<div class="tbl"><table><thead><tr><th><span class="zh">体长</span><span class="en">Length</span></th><th><span class="zh">55 cm</span><span class="en">55 cm</span></th><th><span class="zh">60 cm</span><span class="en">60 cm</span></th><th><span class="zh">65 cm</span><span class="en">65 cm</span></th><th><span class="zh">71 cm</span><span class="en">71 cm</span></th><th><span class="zh">76 cm</span><span class="en">76 cm</span></th><th><span class="zh">81 cm</span><span class="en">81 cm</span></th></tr></thead><tbody><tr><td><span class="zh">体重</span><span class="en">Mass</span></td><td>1.8 kg</td><td>2.5 kg</td><td>3.3 kg</td><td>4.5 kg</td><td>5.7 kg</td><td>7.2 kg</td></tr><tr><td><span class="zh"></span><span class="en"></span></td><td><span class="zh">4 磅</span><span class="en">4 lb</span></td><td><span class="zh">5.4 磅</span><span class="en">5.4 lb</span></td><td><span class="zh">7.2 磅</span><span class="en">7.2 lb</span></td><td><span class="zh">10 磅</span><span class="en">10 lb</span></td><td><span class="zh">12.6 磅</span><span class="en">12.6 lb</span></td><td><span class="zh">15.8 磅</span><span class="en">15.8 lb</span></td></tr></tbody></table></div>
+<p class="zh">结论：目标鱼是 10–20 磅（4.5–9.1 kg）。现在画出来的这两种夹爪，FR5 在额定负载下都只能带 2 kg 以下的鱼；10 磅以上的鱼要换 FR10，20 磅的鱼连 FR10 也只剩不到 1 kg 给夹爪。所以夹爪必须轻，这也是 V17 这条线的出发点。</p>
+<p class="en">Conclusion: the target fish is 10–20 lb (4.5–9.1 kg). With either gripper as drawn now, the FR5 at its rated payload carries fish under 2 kg; fish over 10 lb need the FR10, and for a 20 lb fish even the FR10 leaves less than 1 kg for the gripper. So the gripper has to be light, which is why the V17 line was started.</p>
+</section>
+<section id="s6">
+<h2><span class="no">06</span><span class="zh">实验室现有的两个夹爪</span><span class="en">The two grippers the lab already has</span></h2>
+<p class="zh">实验室现在有两个大寰（DH-Robotics）电动夹爪。下面的数字来自大寰的产品目录（经销商网站上的 PDF；官网打不开，没有核对是否最新版）。</p>
+<p class="en">The lab has two DH-Robotics electric grippers. The figures below are from the DH catalogue (a PDF on a distributor's site; the maker's own site could not be opened, so the edition was not confirmed).</p>
+<div class="tbl"><table><thead><tr><th><span class="zh"></span><span class="en"></span></th><th><span class="zh">AG-105-145</span><span class="en">AG-105-145</span></th><th><span class="zh">PGC-140-50</span><span class="en">PGC-140-50</span></th></tr></thead><tbody><tr><td><span class="zh">类型</span><span class="en">Type</span></td><td><span class="zh">连杆式自适应夹爪</span><span class="en">adaptive gripper with linkage fingers</span></td><td><span class="zh">平行夹爪</span><span class="en">parallel gripper</span></td></tr><tr><td><span class="zh">自重</span><span class="en">Mass</span></td><td>1.3 kg</td><td>1.0 kg</td></tr><tr><td><span class="zh">行程</span><span class="en">Stroke</span></td><td>145 mm</td><td>50 mm</td></tr><tr><td><span class="zh">夹持力（每指）</span><span class="en">Grip force (per jaw)</span></td><td>35–105 N</td><td>40–140 N</td></tr><tr><td><span class="zh">推荐工件重量</span><span class="en">Recommended workpiece</span></td><td>2 kg</td><td>3 kg</td></tr><tr><td><span class="zh">手指允许的力矩</span><span class="en">Allowed moment on a finger</span></td><td>1.95 N·m</td><td>7 N·m</td></tr><tr><td><span class="zh">防护 / 温度</span><span class="en">Protection / temperature</span></td><td>IP54 / 0–40 °C</td><td>IP67 / 0–40 °C</td></tr></tbody></table></div>
+<p class="zh"><b>为什么没有直接用它们（纸面判断，没有做仿真）：</b></p>
+<p class="en"><b>Why they were not used as they are (a judgement on paper, not simulated):</b></p>
+<ul>
+<li><span class="zh">PGC-140-50 的行程只有 50 mm。4–16 磅的蓝鲶鱼宽 82–134 mm、厚 110–181 mm，直接夹放不进去；换成偏置的手指，也只能覆盖 50 mm 的一段尺寸。</span><span class="en">The PGC-140-50 has a stroke of only 50 mm. Blue catfish of 4–16 lb are 82–134 mm wide and 110–181 mm deep, so they do not fit; offset fingers would cover only one 50 mm band of sizes.</span></li>
+<li><span class="zh">AG-105-145 的 145 mm 行程够 4–10 磅的鱼宽，但推荐工件只有 2 kg，手指允许的力矩只有 1.95 N·m。从冰里夹鱼要 20 cm 以上的长手指，按每指 35–105 N 算就是 7–21 N·m，超出很多。它的手指是连杆带动的，合拢时不是平行移动。</span><span class="en">The 145 mm stroke of the AG-105-145 is enough for the width of 4–10 lb fish, but its recommended workpiece is only 2 kg and a finger may carry only 1.95 N·m. Taking a fish out of ice needs fingers over 20 cm long; at 35–105 N per finger that is 7–21 N·m, far more. Its fingers are driven by a linkage and do not stay parallel while closing.</span></li>
+<li><span class="zh">两个的工作温度都是 0–40 °C，AG 只有 IP54，对冰水环境偏弱。</span><span class="en">Both are rated 0–40 °C and the AG is only IP54, which is weak for ice and water.</span></li>
+</ul>
+<p class="zh">它们可以用来做第一轮轻的假鱼实验：当驱动用，配自己做的手指，手指的力矩由外加的导轨来扛（V14 对 SMC 夹爪就是这么做的）。这个搭配还没有画图，也没有仿真。</p>
+<p class="en">They could serve for a first test with a light dummy fish: as the drive, with our own fingers, and with an added guide to take the finger moment (this is what V14 does for its SMC gripper). That combination has not been drawn or simulated.</p>
+<p class="zh"><span class="muted">来源：<a href="https://www.neobotix-robots.com/fileadmin/user_upload/AG-Gripper_Datasheet.pdf">AG 系列目录页</a>、<a href="https://www.neobotix-robots.com/fileadmin/user_upload/PGC-Gripper_Datasheet.pdf">PGC 系列目录页</a>（2026-12-16 查）。</span></p>
+<p class="en"><span class="muted">Sources: <a href="https://www.neobotix-robots.com/fileadmin/user_upload/AG-Gripper_Datasheet.pdf">AG series catalogue pages</a>, <a href="https://www.neobotix-robots.com/fileadmin/user_upload/PGC-Gripper_Datasheet.pdf">PGC series catalogue pages</a> (read 2026-12-16).</span></p>
+</section>
+<section id="s7">
+<h2><span class="no">07</span><span class="zh">现在的判断和下一步</span><span class="en">Where this stands and what is next</span></h2>
+<div class="tbl"><table><thead><tr><th><span class="zh"></span><span class="en"></span></th><th><span class="zh">V14</span><span class="en">V14</span></th><th><span class="zh">V17</span><span class="en">V17</span></th></tr></thead><tbody><tr><td><span class="zh">头朝上、尾朝上</span><span class="en">Head up, tail up</span></td><td><span class="pill ok"><span class="zh">强项</span><span class="en">strong</span></span> <span class="zh">托轨托住，大鱼也稳</span><span class="en">carried on the rails, also for large fish</span></td><td><span class="pill wait"><span class="zh">到 76 cm</span><span class="en">up to 76 cm</span></span> <span class="zh">81 cm 夹不住</span><span class="en">81 cm is lost</span></td></tr><tr><td><span class="zh">平躺</span><span class="en">Lying flat</span></td><td><span class="pill bad"><span class="zh">弱项</span><span class="en">weak</span></span> <span class="zh">没有吸盘，冰一多就下不到位</span><span class="en">no cups; with more ice the rails do not get under the fish</span></td><td><span class="pill ok"><span class="zh">强项</span><span class="en">strong</span></span> <span class="zh">吸盘加托篮，189/196</span><span class="en">cups and cradle, 189/196</span></td></tr><tr><td><span class="zh">细的鱼、小鱼</span><span class="en">Slim or small fish</span></td><td><span class="pill bad"><span class="zh">会漏</span><span class="en">slip through</span></span> <span class="zh">图纸上的版本合不到 70 mm 以内</span><span class="en">as drawn it does not close below 70 mm</span></td><td><span class="pill wait"><span class="zh">部分</span><span class="en">partly</span></span> <span class="zh">30–35 cm 平躺夹不稳</span><span class="en">30–35 cm lying flat is not reliable</span></td></tr><tr><td><span class="zh">重量</span><span class="en">Mass</span></td><td>3.5–3.9 kg</td><td><span class="zh">3.1 kg（图纸可到 2.5 kg）</span><span class="en">3.1 kg (2.5 kg on a lightened drawing)</span></td></tr><tr><td><span class="zh">试过多少</span><span class="en">How much was tried</span></td><td><span class="zh">主要是一条 59 cm 的鲶鱼</span><span class="en">mostly one 59 cm catfish</span></td><td><span class="zh">蓝鲶鱼 30–81 cm，55–76 cm 有位置误差网格</span><span class="en">blue catfish 30–81 cm, with position-error grids at 55–76 cm</span></td></tr></tbody></table></div>
+<p class="zh">所以现在的判断是：两种夹法各管一头。V14 的托轨加弹簧针适合夹鱼头、鱼尾，V17 的吸盘加托篮适合夹平躺的鱼。接下来要回答的是能不能把两者合到一个足够轻的夹爪上。</p>
+<p class="en">So the present reading is that each hold covers one side. V14's rails and spring pins suit the head and the tail; V17's cups and cradle suit a fish lying flat. The question now is whether both can be put on one gripper that is light enough.</p>
+<h3><span class="zh">还在探索的几件事</span><span class="en">What is still being explored</span></h3>
+<ol class="steps">
+<li><span class="zh">在同样的冰、同样的位置误差下，用 71、76、81 cm 的鱼把两种夹法的头朝上、尾朝上直接对比。现在两边的数字不是同一批条件跑的。</span><span class="en">Compare the two holds head up and tail up on 71, 76 and 81 cm fish with the same ice and the same position errors. The numbers so far were not run under the same conditions.</span></li>
+<li><span class="zh">把 V14 式的托轨和弹簧针放到 V17 的端部夹钳上，并把两根转轴的间距从 116 mm 加到 144 mm。目前只有图，估计 2.6–2.8 kg。</span><span class="en">Put V14-style rails and spring pins on V17's end tong and widen the shaft spacing from 116 to 144 mm. So far there is only a drawing, estimated at 2.6–2.8 kg.</span></li>
+<li><span class="zh">V14 这条线后来还有两版：V15（通用版，加了两个吸盘，5.1–5.5 kg）和 V16（减重版，3.7–4.1 kg，开口 200 mm）。V16 在仿真里蓝鲶鱼 40–81 cm 的 51 次里夹住 50 次，但头尾没有跑过位置误差网格。</span><span class="en">The V14 line has two later versions: V15 (general, with two suction cups, 5.1–5.5 kg) and V16 (lightened, 3.7–4.1 kg, 200 mm opening). In simulation V16 held 50 of 51 runs on blue catfish 40–81 cm, but head and tail were not run with position errors.</span></li>
+<li><span class="zh">两个要在真鱼上量的数：吸盘在湿鱼皮上的吸力，托轨或防滑垫和鱼皮之间的摩擦。仿真结果对这两个数很敏感。</span><span class="en">Two numbers to measure on a real fish: the pull of a suction cup on wet skin, and the friction between the rails or grip pads and the skin. The simulation results depend strongly on both.</span></li>
+<li><span class="zh">机械臂：10 磅以上的鱼要在 FR10 上做。</span><span class="en">The robot: fish over 10 lb have to be done on the FR10.</span></li>
+</ol>
+<div class="note">
+<p class="zh"><b>关于 V17 的数字：</b>12-21 发现仿真里给 V17 选夹爪朝向的那条规则把桶的中心算偏了 7 cm。规则已改正，正在重跑；上面的数字是改正前跑出来的。改正后先跑完的两批（55 cm、71 cm 头朝上浅埋）仍是 49/49。</p>
+<p class="en"><b>About the V17 numbers:</b> on 12-21 the rule that chooses V17's orientation in the bucket was found to use a bucket centre that was 7 cm off. It has been corrected and the runs are being repeated; the numbers above are from before the correction. The first two batches finished after it (55 cm and 71 cm, head up, shallow) are again 49/49.</p>
+<p class="zh"><b>所有结果都是仿真：</b>鱼是软体模型，冰是一块块刚性的冰块，没有做出实物，也没有在真鱼上试过。</p>
+<p class="en"><b>Everything here is simulation:</b> the fish is a soft-body model, the ice is made of rigid cubes, nothing has been built and nothing has been tried on a real fish.</p>
+</div>
+</section>
+</main>
+<footer><span class="zh">抓鱼夹爪 · 设计和仿真阶段 · 2026-12-21 · 尺寸单位为 mm，除非另有说明。</span><span class="en">Fish gripper · design and simulation stage · 2026-12-21 · dimensions in mm unless stated.</span></footer>
+<button class="totop" type="button" data-go="toc"><span class="zh">↑ 目录</span><span class="en">↑ Contents</span></button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="x" type="button"><span class="zh">关闭</span><span class="en">Close</span></button><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement, lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  function setLang(l,keep){ if(l!=='zh'&&l!=='en') return; root.setAttribute('data-lang',l); root.setAttribute('lang',l==='zh'?'zh':'en');
+    try{localStorage.setItem('fishlang',l)}catch(e){} if(!keep){ try{location.hash=l}catch(e){} } }
+  var h=(location.hash||'').replace('#',''), saved=null; try{saved=localStorage.getItem('fishlang')}catch(e){}
+  if(h==='en'||h==='zh') setLang(h,true); else if(saved) setLang(saved,true);
+  window.addEventListener('hashchange',function(){var x=(location.hash||'').replace('#',''); if(x==='en'||x==='zh') setLang(x,true);});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-setlang]'); if(b){ setLang(b.getAttribute('data-setlang')); return; }
+    var g=e.target.closest('[data-go]'); if(g){ var el=document.getElementById(g.getAttribute('data-go')); if(el){ var y=el.getBoundingClientRect().top+window.pageYOffset-52; window.scrollTo({top:y,behavior:'smooth'}); } return; }
+    var a=e.target.closest('a.lbx'); if(a){ e.preventDefault(); open(a.getAttribute('href')); return; }
+    var z=e.target.closest('img.zoom'); if(z){ open(z.getAttribute('data-full')||z.currentSrc||z.src); return; }
+    if(lb.classList.contains('on')){ if(e.target===lbi){ lb.classList.toggle('fit'); } else { close(); } }
+  });
+  function open(src){ lbi.src=src; lb.classList.add('on','fit'); lb.scrollTop=0; }
+  function close(){ lb.classList.remove('on'); lbi.removeAttribute('src'); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  Array.prototype.forEach.call(document.querySelectorAll('img.zoom'),function(i){ i.setAttribute('tabindex','0'); i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ open(i.getAttribute('data-full')||i.src); } }); });
+})();
+</script>
+</body>
+</html>
